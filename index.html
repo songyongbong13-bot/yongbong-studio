@@ -677,7 +677,7 @@ function safeDel(k){ try{ LS.removeItem(k); }catch(e){} }
 var cur = "all";
 var MSGS = {all:[],daebal:[],muse:[],bogle:[]};
 var TODOS = [];
-var db = null, live = false, connected = false;
+var db = null, live = false, connected = false, everConnected = false;
 var sawFirstAll = false;
 
 /* ══════════════ DOM ══════════════ */
@@ -744,9 +744,9 @@ function startLive(){
   var dbInfo = db.ref(".info/connected");
   dbInfo.on("value", function(s){
     connected = !!s.val();
-    setLive(connected ? "실시간" : "연결 중");
-    if (connected){ setBanner(null); }
-    else { setBanner("warn","연결이 잠시 끊겼어요 · 다시 연결하는 중입니다."); }
+    setLive(connected ? "실시간" : (everConnected ? "연결 중" : "연결 중"));
+    if (connected){ everConnected = true; setBanner(null); updateHint(); }
+    else if (everConnected){ setBanner("warn","연결이 잠시 끊겼어요 · 다시 연결하는 중입니다."); }
   });
   dbInfo.on("value", function(){}, function(err){ offline(err); });
 
@@ -996,13 +996,17 @@ function renderTodos(){
 }
 
 /* ══════════════ 방/탭 ══════════════ */
+function updateHint(){
+  hintEl.textContent = (db ? "올리면 모든 화면에 바로 보입니다" : "오프라인 · 이 기기에만 저장됩니다") + " · Ctrl/⌘+Enter";
+}
+
 function renderRoom(){
   var def = ROOMS[cur];
   panel.setAttribute("data-room", cur);
   chName.textContent = def.name;
   chSub.textContent = def.sub;
   memoText.placeholder = def.placeholder;
-  hintEl.textContent = (db ? "올리면 모든 화면에 바로 보입니다" : "오프라인 · 이 기기에만 저장됩니다") + " · Ctrl/⌘+Enter";
+  updateHint();
 
   quickEl.innerHTML = "";
   def.quick.forEach(function(q){
@@ -1132,6 +1136,7 @@ if (live){
   renderTodos();
   updateCounts();
 }
+updateHint();
 })();
 </script>
 </body>
