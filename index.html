@@ -443,7 +443,6 @@ html[data-theme="dark"] .toast{background:rgba(60,52,84,.96)}
       </div>
 
       <div class="chat-body" id="chatBody">
-        <div class="daysep"><span id="chDay">오늘</span></div>
         <ul class="msgs" id="msgs"></ul>
         <p class="empty" id="chatEmpty" hidden></p>
       </div>
@@ -723,7 +722,7 @@ function $(id){ return document.getElementById(id); }
 function all(sel){ return Array.prototype.slice.call(document.querySelectorAll(sel)); }
 var panel=$("p-chat"), msgsEl=$("msgs"), chatBody=$("chatBody"), chatEmpty=$("chatEmpty");
 var memoText=$("memoText"), sendBtn=$("sendBtn"), quickEl=$("quick"), hintEl=$("hint");
-var authorSel=$("authorSel"), chName=$("chName"), chSub=$("chSub"), chCount=$("chCount"), chDay=$("chDay");
+var authorSel=$("authorSel"), chName=$("chName"), chSub=$("chSub"), chCount=$("chCount");
 var bannerEl=$("banner"), liveDot=$("liveDot"), liveState=$("liveState"), toastEl=$("toast");
 var todoList=$("todoList"), ringEl=$("ring"), tabdot=$("tabdot");
 var mWork=$("mWork"), mDone=$("mDone"), mTodo=$("mTodo"), mMemo=$("mMemo");
@@ -904,7 +903,6 @@ function deleteTodo(id){
 function renderMessages(){
   var list = MSGS[cur] || [];
   msgsEl.innerHTML = "";
-  if (cur === "all" || list.length) chDay.textContent = dayLabel(Date.now());
 
   var lastDay = null;
   list.forEach(function(m){
