@@ -599,7 +599,7 @@ footer .mono{font-size:10.5px}
 
   <footer>
     <span>용봉 스튜디오 · 실시간 오피스 (GitHub Pages + Firebase)</span>
-    <span class="mono" id="footDb">v4 · 2026-12-16 · 대발이(피클)</span>
+    <span class="mono" id="footDb">v4 · 2026-12-16 · 공개 DB · 민감정보는 올리지 마세요</span>
   </footer>
 </div>
 
@@ -910,8 +910,8 @@ function msgEl(m){
   del.setAttribute("aria-label", "이 메시지 삭제");
   del.addEventListener("click", function(){
     if (del.dataset.armed !== "1"){
-      del.dataset.armed = "1"; del.textContent = "정말?";
-      setTimeout(function(){ del.dataset.armed = ""; del.textContent = "삭제"; }, 2600);
+      del.dataset.armed = "1"; del.textContent = "정말 삭제?";
+      setTimeout(function(){ del.dataset.armed = ""; del.textContent = "삭제"; }, 6000);
       return;
     }
     deleteMessage(cur, m.id);
@@ -975,7 +975,7 @@ function renderTodos(){
     del.addEventListener("click", function(){
       if (del.dataset.armed !== "1"){
         del.dataset.armed = "1"; del.textContent = "확인"; del.style.color = "var(--red)";
-        setTimeout(function(){ del.dataset.armed = ""; del.textContent = "✕"; del.style.color = ""; }, 2600);
+        setTimeout(function(){ del.dataset.armed = ""; del.textContent = "✕"; del.style.color = ""; }, 6000);
         return;
       }
       deleteTodo(t.id);
@@ -1123,7 +1123,7 @@ chips.forEach(function(c){
 renderMember("daebal");
 
 /* ══════════════ 시작 ══════════════ */
-try{ $("footDb").textContent = "v4 · 2026-12-16 · DB 공유 중 · 대발이(피클)"; }catch(e){}
+try{ $("footDb").textContent = "v4 · 2026-12-16 · DB 공유 중 · 민감정보는 올리지 마세요"; }catch(e){}
 renderRoom();
 
 live = bootFirebase();
