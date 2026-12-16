@@ -315,6 +315,38 @@ textarea#memoText:focus{border-color:var(--lav);background:var(--paper)}
 
 footer{margin:14px 2px 0;padding:0 2px;font-size:10.5px;color:var(--muted);display:flex;gap:6px;flex-wrap:wrap;justify-content:space-between;line-height:1.5}
 footer .mono{font-size:10.5px}
+
+/* ── 강제 다크 (?theme=dark) : OS 설정과 무관하게 어두운 테마로 보기 ── */
+html[data-theme="dark"]{
+  --bg:#121019; --paper:#1c1827; --paper-2:#221d2f;
+  --ink:#f1edfa; --ink-2:#cfc7e2; --muted:#a49abb;
+  --line:#2c2740; --line-2:#231f31;
+  --lav:#b8a1ff; --lav-deep:#cbb9ff; --lav-soft:#2a2240;
+  --pink:#f6a1c4; --pink-soft:#34212d;
+  --mint:#4fd8b3; --mint-soft:#17342e;
+  --amber:#f0b264; --amber-soft:#33281a;
+  --red:#f38ca0; --red-soft:#3a2129;
+  --hero:linear-gradient(135deg,#2f2137 0%,#251f3d 46%,#1b2740 100%);
+  --shadow:0 18px 40px -24px rgba(0,0,0,.85);
+  --shadow-s:0 8px 18px -12px rgba(0,0,0,.8);
+}
+html[data-theme="dark"] body::before{background:
+  radial-gradient(58% 38% at 8% 0%,rgba(236,122,169,.12),transparent 70%),
+  radial-gradient(52% 34% at 96% 8%,rgba(138,111,224,.16),transparent 72%),
+  radial-gradient(60% 40% at 50% 100%,rgba(80,120,220,.11),transparent 75%);}
+html[data-theme="dark"] .topbar{border-color:rgba(255,255,255,.07)}
+html[data-theme="dark"] .eyebrow{color:var(--lav)}
+html[data-theme="dark"] .live{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.09)}
+html[data-theme="dark"] .tgl{color:var(--lav)}
+html[data-theme="dark"] .chip.m-daebal{color:var(--lav)}
+html[data-theme="dark"] .chip.m-muse{color:var(--pink)}
+html[data-theme="dark"] .chip.m-bogle{color:var(--mint)}
+html[data-theme="dark"] .bubble code{color:var(--lav)}
+html[data-theme="dark"] .rt-group h3{color:var(--lav)}
+html[data-theme="dark"] .tb .meta span.who-daebal{color:var(--lav)}
+html[data-theme="dark"] .tb .meta span.who-muse{color:var(--pink)}
+html[data-theme="dark"] .tb .meta span.who-bogle{color:var(--mint)}
+html[data-theme="dark"] .toast{background:rgba(60,52,84,.96)}
 </style>
 </head>
 <body>
@@ -610,6 +642,12 @@ footer .mono{font-size:10.5px}
 <script>
 (function(){
 "use strict";
+
+/* ?theme=dark|light 로 OS 설정과 무관하게 테마 고정 (없으면 기기 설정을 따름) */
+try{
+  var q = (location.search.match(/[?&]theme=(dark|light)/) || [])[1];
+  if (q) document.documentElement.setAttribute("data-theme", q);
+}catch(e){}
 
 /* ══════════════ 설정 ══════════════ */
 var firebaseConfig = {
